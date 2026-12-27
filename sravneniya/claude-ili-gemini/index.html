@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude или Gemini — разбор длинного регламента — выбор модели</title>
+<meta name="description" content="Как сравнить Claude и Gemini на одном задании. Пример запроса, контрольные ответы и способ оценить расход токенов.">
+<link rel="canonical" href="https://podpiski-na-neyroseti.github.io/sravneniya/claude-ili-gemini/">
+<meta property="og:title" content="Claude или Gemini — разбор длинного регламента — выбор модели">
+<meta property="og:description" content="Как сравнить Claude и Gemini на одном задании. Пример запроса, контрольные ответы и способ оценить расход токенов.">
+<meta property="og:url" content="https://podpiski-na-neyroseti.github.io/sravneniya/claude-ili-gemini/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://podpiski-na-neyroseti.github.io/img/compare.jpg">
+
+<style>:root{--text:#1d1d1f;--muted:#5f6368;--line:#e3e3e8;--accent:#2457d6;--surface:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff}
+a{color:var(--accent)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+header .name{font-size:18px;color:var(--text);text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:15px}
+.crumbs{font-size:14px;color:var(--muted);margin:16px 0 0}.crumbs a{color:var(--muted)}
+h1{font-size:32px;line-height:1.25;margin:16px 0 12px}
+h2{font-size:24px;line-height:1.3;margin:36px 0 12px}
+h3{font-size:19px;margin:24px 0 8px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:24px}
+.table{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+.related{margin:40px 0 0;padding:16px 20px;background:var(--surface);border-radius:12px}
+figure{margin:24px 0}figure img,figure video{display:block;max-width:100%;height:auto;border-radius:12px}figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.related h2{font-size:19px;margin:0 0 8px}
+footer{margin-top:48px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://podpiski-na-neyroseti.github.io/"},{"@type":"ListItem","position":2,"name":"Claude или Gemini","item":"https://podpiski-na-neyroseti.github.io/sravneniya/claude-ili-gemini/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude или Gemini — разбор длинного регламента","description":"Как сравнить Claude и Gemini на одном задании. Пример запроса, контрольные ответы и способ оценить расход токенов.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"ru","mainEntityOfPage":"https://podpiski-na-neyroseti.github.io/sravneniya/claude-ili-gemini/","author":{"@type":"Organization","name":"Подписки на нейросети — справочник","url":"https://podpiski-na-neyroseti.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как оценить работу с большим документом?","acceptedAnswer":{"@type":"Answer","text":"Составьте список контрольных вопросов до чтения ответов. Возьмите условия из разных глав и хотя бы один случай, где ответ складывается из двух удалённых друг от друга пунктов."}},{"@type":"Question","name":"Что делать, если регламент не помещается в чат?","acceptedAnswer":{"@type":"Answer","text":"Разделите его по темам. В каждую часть включите определения, которые понадобятся для чтения, и нужные приложения. Для обеих моделей оставьте одинаковые границы фрагментов."}},{"@type":"Question","name":"Какая модель обойдётся дешевле для этой задачи?","acceptedAnswer":{"@type":"Answer","text":"Сложите токены за первый ответ и все уточнения до готового варианта памятки. Повторите на нескольких рабочих примерах. Сравнивайте расход только там, где результат прошёл проверку и его можно использовать без дополнительного запроса."}}]}</script>
+</head>
+<body>
+<header>
+<a class="name" href="/">Подписки на нейросети — справочник</a>
+<nav><a href="/o-sajte/">О справочнике</a></nav>
+</header>
+<main>
+<p class="crumbs"><a href="/">Главная</a> → Claude или Gemini</p>
+<h1>Claude или Gemini — разбор длинного регламента</h1>
+<p class="meta">Обновлено 27.12.2026</p>
+<figure><img src="/img/compare.jpg" alt="Всадники на фоне снежных гор" loading="lazy"><figcaption>Всадники на фоне снежных гор</figcaption></figure>
+<p>Для задачи «разбор длинного регламента» у Claude и Gemini стоит проверить работу с исключениями. Короткое резюме легко прочитать, но сотруднику филиала важнее узнать, какое правило действует именно в его офисе.</p>
+<p>В <a href="https://prompters.ru/compare/claude-vs-gemini">сравнении Claude и Gemini в Промптерс</a> (наш сервис) указаны разработчик, назначение, контекст и стоимость ответа в токенах. Обе модели доступны с одной регистрацией, оплата в рублях.</p>
+<h2>Задание для обеих моделей</h2>
+<p>У компании есть общий порядок сдачи отчётов и приложение для региональных офисов. По общему правилу отчёт нужен в понедельник. Филиалы сдают его во вторник. В конце документа есть исключение для первого рабочего дня после праздников.</p>
+<p>Возьмите свой регламент с похожими условиями. Сохраните номера разделов при копировании и приложите к обеим версиям задания один и тот же текст.</p>
+<p>«Собери памятку для руководителя филиала. Выпиши общее правило, исключение для филиалов и порядок действий после праздников. К каждому выводу добавь номер пункта и дословную выдержку. Отметь, где правил недостаточно.»</p>
+<h2>С чем сверить результат</h2>
+<div class="table"><table><thead><tr><th>Что проверить</th><th>Контрольный ответ</th></tr></thead><tbody><tr><td>Адресат</td><td>Указано, что памятка для филиала</td></tr><tr><td>Срок</td><td>Отдельно названы понедельник и вторник</td></tr><tr><td>Исключение</td><td>Есть ссылка на конкретный пункт приложения</td></tr></tbody></table></div>
+<p>Выпишите цитаты и найдите каждую в исходнике. Соседнее предложение иногда ограничивает действие правила одним отделом или определённым периодом года.</p>
+<h2>Что поменять во втором задании</h2>
+<p>Уберите из копии документа абзац о праздничных днях. Начните новые диалоги и повторите задание. Если модель всё равно называет конкретный срок после праздника, найдите его основание в оставшемся тексте.</p>
+<p>Запишите для каждой версии две вещи отдельно. Сначала отметьте фактические ошибки, затем правки оформления. Если в одном случае нужно поправить заголовок, а в другом перепроверить все цитаты, одинаковое число замечаний мало говорит о затратах времени.</p>
+<p>Если документ обновляют часто, сохраните дату редакции вместе с ответом. При следующей проверке будет понятно, откуда взялся старый срок.</p>
+<h2>Частые вопросы</h2>
+<h3>Как оценить работу с большим документом?</h3>
+<p>Составьте список контрольных вопросов до чтения ответов. Возьмите условия из разных глав и хотя бы один случай, где ответ складывается из двух удалённых друг от друга пунктов.</p>
+<h3>Что делать, если регламент не помещается в чат?</h3>
+<p>Разделите его по темам. В каждую часть включите определения, которые понадобятся для чтения, и нужные приложения. Для обеих моделей оставьте одинаковые границы фрагментов.</p>
+<h3>Какая модель обойдётся дешевле для этой задачи?</h3>
+<p>Сложите токены за первый ответ и все уточнения до готового варианта памятки. Повторите на нескольких рабочих примерах. Сравнивайте расход только там, где результат прошёл проверку и его можно использовать без дополнительного запроса.</p>
+<section class="related"><h2>Смежные страницы</h2><ul><li><a href="/">Подписка на нейросети: сравнение сервисов с оплатой в рублях</a></li><li><a href="/servisy/claude/">Claude в России с оплатой в рублях</a></li><li><a href="/servisy/gemini/">Gemini в России с оплатой в рублях</a></li><li><a href="/servisy/sravnenie/">Как сравнить нейросети перед покупкой подписки</a></li></ul></section>
+</main>
+<footer>
+<nav><a href="/o-sajte/">О справочнике</a></nav>
+
+<p>Справочник ведёт команда сервиса <a href="https://prompters.ru/">Промптерс</a>.</p>
+</footer>
+</body>
+</html>
